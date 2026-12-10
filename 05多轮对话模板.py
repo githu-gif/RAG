@@ -1,8 +1,9 @@
+import os
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 model=ChatOpenAI(
     model="deepseek-v4-pro-0813",  # 你要使用的是哪一个模型
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    base_url=os.getenv("MODEL_BASE_URL")
 )
 #1.准备模板
 prompt=ChatPromptTemplate.from_messages([

@@ -7,7 +7,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 model = ChatOpenAI(
     model="deepseek-v4-pro-0813",
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    base_url=os.getenv("MODEL_BASE_URL")
 )
 prompt = ChatPromptTemplate.from_messages([
     ("system", """

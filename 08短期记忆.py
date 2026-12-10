@@ -1,8 +1,9 @@
+import os
 # from langchain_openai import ChatOpenAI
 # # 2.创建大模型的客户端（创建大模型对象）
 # model = ChatOpenAI(
 #     model="deepseek-v4-pro-0813", #你要使用的是哪一个模型
-#     base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",  # 这个调用大模型的地址是啥
+#     base_url=os.getenv("MODEL_BASE_URL"),  # 这个调用大模型的地址是啥
 # )
 from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import StrOutputParser
@@ -14,7 +15,7 @@ from langchain_core.chat_history import InMemoryChatMessageHistory
 # 定义模型
 model = ChatOpenAI(
     model='deepseek-v4-pro-0813',
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    base_url=os.getenv("MODEL_BASE_URL")
 )
 # 定义模版
 prompt = PromptTemplate.from_template(

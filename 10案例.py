@@ -1,3 +1,4 @@
+import os
 import numpy
 # 导入创建向量库的包
 from langchain_core.vectorstores import InMemoryVectorStore
@@ -10,7 +11,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 model = ChatOpenAI(
     model="deepseek-v4-pro-0813",
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+    base_url=os.getenv("MODEL_BASE_URL"),
 )
 # 一,索引阶段
 # 1.创建向量库,使用模型:text-embedding-v4

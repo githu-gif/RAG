@@ -1,8 +1,9 @@
+import os
 from langchain_core.prompts import FewShotPromptTemplate,PromptTemplate
 from langchain_openai import ChatOpenAI
 llm=ChatOpenAI(
     model="deepseek-v4-pro-0813",
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    base_url=os.getenv("MODEL_BASE_URL")
 )
 #1.定义模板
 prompt_tem=PromptTemplate.from_template("单词:{word},反义词:{anw}")

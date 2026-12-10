@@ -24,9 +24,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain.agents import create_agent
 from tool_food import get_food, get_time, get_food_rag
 
+if not os.getenv("MODEL_BASE_URL"):
+    st.error("未配置 MODEL_BASE_URL 环境变量,请设置为 OpenAI 兼容的模型服务地址")
+    st.stop()
+
 model = ChatOpenAI(
-    model="deepseek-v4-pro-0813",
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    model=os.getenv("MODEL_NAME", "deepseek-v4-pro-0813"),
+    base_url=os.getenv("MODEL_BASE_URL"),
 )
 prompt = ChatPromptTemplate.from_messages([
     ("system", """

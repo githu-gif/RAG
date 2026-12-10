@@ -59,16 +59,22 @@ cd RAG
 pip install -r requirements.txt
 ```
 
-配置模型访问凭据（LangChain 的 `ChatOpenAI` 默认读取该环境变量）：
+配置环境变量：
 
 ```powershell
 # Windows PowerShell
-$env:OPENAI_API_KEY="你的 API Key"
+$env:OPENAI_API_KEY="你的模型 API Key"
+$env:MODEL_BASE_URL="https://<your-endpoint>/compatible-mode/v1"
+$env:MODEL_NAME="deepseek-v4-pro-0813"
+$env:DASHSCOPE_API_KEY="你的 DashScope API Key"
 ```
 
 ```bash
 # macOS / Linux
-export OPENAI_API_KEY="你的 API Key"
+export OPENAI_API_KEY="你的模型 API Key"
+export MODEL_BASE_URL="https://<your-endpoint>/compatible-mode/v1"
+export MODEL_NAME="deepseek-v4-pro-0813"
+export DASHSCOPE_API_KEY="你的 DashScope API Key"
 ```
 
 启动：
@@ -81,14 +87,15 @@ streamlit run main_food.py
 
 ### 模型配置
 
-模型名与 `base_url` 在 `main_food.py` 顶部配置，指向一个 OpenAI 兼容的服务地址。若你要接入其他模型服务，替换这两处即可：
+所有配置均通过环境变量读取，代码中不保存任何服务地址或密钥：
 
-```python
-model = ChatOpenAI(
-    model="deepseek-v4-pro-0813",
-    base_url="https://<your-endpoint>/compatible-mode/v1"
-)
-```
+| 环境变量 | 是否必需 | 说明 |
+| --- | --- | --- |
+| `MODEL_BASE_URL` | 必需 | OpenAI 兼容的模型服务地址，未设置时页面会给出提示并停止运行 |
+| `MODEL_NAME` | 可选 | 模型名称，默认 `deepseek-v4-pro-0813` |
+| `OPENAI_API_KEY` | 必需 | 作为 `ChatOpenAI` 的鉴权 Key，需与服务地址匹配 |
+| `DASHSCOPE_API_KEY` | 必需 | `DashScopeEmbeddings` 自动读取，用于文本向量化 |
+
 
 ## 目录结构
 

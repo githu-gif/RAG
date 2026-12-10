@@ -1,10 +1,11 @@
+import os
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
 # 链式输出
 model=ChatOpenAI(
     model="deepseek-v4-pro-0813",  # 你要使用的是哪一个模型
-    base_url="https://ws-k0bypthnwok3uwdj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+    base_url=os.getenv("MODEL_BASE_URL")
 )
 chat_prompt = PromptTemplate.from_template("请将{input}翻译成英文")
 # AIMessages({你好})----“你好”
