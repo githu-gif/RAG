@@ -1,0 +1,8 @@
+# 项目依赖
+# 说明：create_agent 来自 LangChain 1.x，langchain 版本需 >= 1.0
+streamlit==1.58.0
+langchain
+langchain-openai
+langchain-dashscope
+langchain-text-splitters
+dashscope
