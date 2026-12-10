@@ -105,12 +105,13 @@ RAG/
 ├── tool_food.py          # 三个工具：get_food / get_time / get_food_rag
 ├── text/
 │   └── 美食推荐.txt       # 美食知识库（10 座城市 × 4 季节 × 4 时段）
+├── lessons/              # 学习过程中的练习脚本与示例数据
 ├── data/                 # 本地会话存档（已 gitignore，运行后自动生成）
 ├── requirements.txt
 └── LICENSE
 ```
 
-> 仓库中的 `01~14 *.py`、`main.py`、`main_rag.py`、`main_agent.py`、`tool.py` 等是学习过程中的练习脚本，项目主入口为 `main_food.py`。
+> `lessons/` 目录是学习过程中的练习脚本和示例数据（`01~14` 编号脚本、`main_rag.py`、`main_agent.py`、`tool.py` 等），与主程序无关，项目主入口为 `main_food.py`。
 
 ## 关键参数
 
