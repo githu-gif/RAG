@@ -16,7 +16,7 @@ import json
 from datetime import datetime
 
 from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_dashscope import DashScopeEmbeddings
+from dashscope_embeddings import DashScopeEmbeddings
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser

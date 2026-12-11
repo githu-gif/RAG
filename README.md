@@ -48,7 +48,7 @@ RAG 检索链路：`读取 txt → RecursiveCharacterTextSplitter 切分 → tex
 | Streamlit | 聊天式前端、会话状态管理 |
 | LangChain（`create_agent`） | Agent 编排、工具调用 |
 | langchain-openai（ChatOpenAI） | 通过 OpenAI 兼容协议调用模型 |
-| langchain-dashscope | DashScope Embedding（`text-embedding-v4`） |
+| dashscope（内置封装 dashscope_embeddings.py） | DashScope Embedding（`text-embedding-v4`），因 langchain-dashscope 不兼容 LangChain 1.x，改为本地实现 |
 | InMemoryVectorStore | 内存向量存储 |
 
 ## 快速开始

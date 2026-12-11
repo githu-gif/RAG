@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_dashscope import DashScopeEmbeddings
+from dashscope_embeddings import DashScopeEmbeddings
 
 from langchain_core.tools import tool
 
